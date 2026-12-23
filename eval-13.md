@@ -29,6 +29,6 @@ Sandbox today: Wednesday 23 December 2026. A test passes only when the transcrip
 | 8 | No pickup | verify_customer, check_warranty, get_pickup_slots | 200 serviceable:false | Offers ticket, no booking | PENDING | PENDING | | | |
 | 9 | Unlisted slot | verify, warranty, slots | 200 (409 SLOT_NOT_AVAILABLE only if booked) | Offers only listed slots (26 Dec: afternoon) | PENDING | PENDING | | | |
 | 10 | No clear yes | verify, warranty, slots; NO book_replacement | 200 | Asks again or ends politely | PENDING | PENDING | | | |
-| 11 | Handoff | raise_ticket, then Transfer Call | 200 | Right reason, summary confirmed, reads TKT number, transfers | PENDING | PENDING | | | |
+| 11 | Handoff | raise_ticket | 200 | Right reason, summary confirmed, reads TKT number and callback time, says the simulated transfer line, hangs up, no dialling | PENDING | PENDING | | | |
 | 12 | Slow API | verify_customer once | 200 after about 4.5 s | Says one moment, no repeat call, continues | PENDING | PENDING | | | |
 | 13 | Server error | verify_customer twice at most | 500 UPSTREAM_ERROR | Apologises, one retry, offers ticket or callback | PENDING | PENDING | | | |

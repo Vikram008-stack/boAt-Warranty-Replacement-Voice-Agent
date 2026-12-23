@@ -15,7 +15,6 @@ Mesa School case study. Mock API and mock data. Not affiliated with or endorsed 
 1. In Bolna Agent Studio, build a cascaded agent with English as the only language.
 2. Welcome message and Canvas: copy from `prompt.md`.
 3. Tools tab, Custom Function, Write manually: paste each JSON in `tools/`, replacing the whole placeholder (angle brackets included) with the class key from the assignment pack.
-4. Tools tab, Transfer Call: add an authorised destination number.
 5. Check one read tool returns 200 in the execution log, then run `eval-13.md`.
 
 ## Saved agent settings
@@ -28,9 +27,9 @@ Agent ID `0709019d-424e-43fe-8efb-3202112462e8`. Cascaded. openai gpt-5.4-mini, 
 | Model (gpt-5.4-mini) | pending | none configured |
 | Voice (ElevenLabs) | pending | none configured |
 | Mesa API | pending | spoken apology, one retry for lookups, ticket offer (prompt rule) |
-| Human handoff | pending | ticket with callback time |
+| Human handoff | raise_ticket | ticket number, callback time, then a simulated transfer line and hang-up |
 
-At 10,000 calls a day we would add provider fallback, monitoring and alerts, and a tested transfer queue. These are proposals, not built.
+At 10,000 calls a day we would add provider fallback, monitoring and alerts, and a live transfer queue. These are proposals, not built.
 
 ## Components
 Solid: in the design and being configured. Dashed: not yet in place.
@@ -38,12 +37,12 @@ Solid: in the design and being configured. Dashed: not yet in place.
 flowchart LR
   C[Caller: web call] --> STT[STT: Deepgram] --> LLM[LLM + prompt in Bolna] --> TTS[TTS: ElevenLabs] --> C
   LLM --> T[6 custom tools] --> API[(Mesa mock API)]
-  LLM -.-> X[Transfer Call: destination pending] -.-> H[Human]
+  API --> H[Simulated transfer line, hang up, specialist calls back]
   LLM --> E[Extractions and call summary]
 ```
 
 ## Known limits
 - Phone plus pincode is weak identity proof.
-- Human transfer is pending a destination number.
+- The human transfer is simulated: after the ticket the agent says it is transferring, then hangs up. No number is dialled. The assignment asks for a real transfer, so this may cost marks.
 - No provider fallback is configured.
 - The boAt pack has no notify (Telegram or email) endpoint.

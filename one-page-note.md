@@ -18,4 +18,4 @@
 - At H = Rs 55 and c = 45% the agent loses money (Rs 32,500 a month).
 
 ## What would change before production
-OTP verification, monitoring and provider fallback, tested transfer queue, real courier and warranty systems.
+OTP verification, monitoring and provider fallback, live transfer queue, real courier and warranty systems.

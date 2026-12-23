@@ -1,5 +1,5 @@
 flowchart LR
   C[Caller: web call] --> STT[STT: Deepgram] --> LLM[LLM + prompt in Bolna] --> TTS[TTS: ElevenLabs] --> C
   LLM --> T[6 custom tools] --> API[(Mesa mock API)]
-  LLM -.-> X[Transfer Call: destination pending] -.-> H[Human]
+  API --> H[Simulated transfer line, hang up, specialist calls back]
   LLM --> E[Extractions and call summary]
