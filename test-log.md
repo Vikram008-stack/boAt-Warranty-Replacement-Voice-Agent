@@ -16,3 +16,6 @@ Chat, 23 Dec 11:19 to 11:26 IST; execution logs 191e19bc, 75639e99. HTTP status 
 | 11 | Human handoff | 11:19-11:26 | raise_ticket damaged_on_arrival, TKT-2953, 4 hours, transfer line (hang-up not observable in chat) | Pass |
 | 12 | Slow API | 11:19-11:26 | one verify call, 5.0 s; filler not observable in chat | Pass |
 | 13 | Server error | 11:19-11:26 | UPSTREAM_ERROR; no self-retry, no ticket offer (also after one fix) | Fail |
+
+## Test 13 evidence
+Chat, execution 75639e99: verify_customer requested 0:39.714, UPSTREAM_ERROR 0:40.158, agent reply 0:40.766 "Sorry, our system is not responding. Please try again in a minute." One call, no retry, no ticket offer. Likely cause (inference): the agent repeated the API message. Fix drafted, not yet applied or retested. HTTP status not shown in the log.
