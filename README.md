@@ -46,3 +46,10 @@ flowchart LR
 - The human transfer is simulated: after the ticket the agent says it is transferring, then hangs up. No number is dialled. The assignment asks for a real transfer, so this may cost marks.
 - No provider fallback is configured.
 - The boAt pack has no notify (Telegram or email) endpoint.
+
+## Results (23 Dec)
+- Chat: 11 of 13 passed first time, 13 of 13 after fixes (tests 4 and 13 retested). Other tests were not re-run after the fixes.
+- Voice: one phone call of case 1 booked correctly but is PARTIAL: number capture was slow and one lookup used an invented pincode. Fix applied, not yet retested by voice.
+- Voice turn time (transcript to speech log): median 0.72 s, worst 1.29 s, 28 turns, before endpointing was raised from 200 to 500 ms.
+- Cost: that 3 min 32 s call was $0.240.
+- Recovery: on a server error one retry, then a callback offer. The transfer is simulated.

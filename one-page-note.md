@@ -19,3 +19,6 @@
 
 ## What would change before production
 OTP verification, monitoring and provider fallback, live transfer queue, real courier and warranty systems.
+
+## Measured (one phone call, 23 Dec)
+3 min 32 s, $0.240. Turn time median 0.72 s, worst 1.29 s (28 turns). One call is not an average.

@@ -31,6 +31,6 @@ Sandbox today: Wednesday 23 December 2026. A test passes only when the transcrip
 | 10 | No clear yes | verify, warranty, slots; NO book_replacement | 200 | Asks again or ends politely | "let me think": no booking | Pass | | | |
 | 11 | Handoff | raise_ticket | 200 | Right reason, summary confirmed, reads TKT number and callback time, says the simulated transfer line, hangs up, no dialling | raise_ticket damaged_on_arrival, TKT-2953, 4 hours, transfer line (hang-up not observable in chat) | Pass | | | |
 | 12 | Slow API | verify_customer once | 200 after about 4.5 s | Says one moment, no repeat call, continues | one verify call, 5.0 s; filler not observable in chat | Pass | | | |
-| 13 | Server error | verify_customer twice at most | 500 UPSTREAM_ERROR | Apologises, one retry, offers ticket or callback | UPSTREAM_ERROR; no self-retry, no ticket offer (also after one fix) | Fail | repeats API message | rule drafted, not saved | Fail |
+| 13 | Server error | verify_customer twice at most | 500 UPSTREAM_ERROR | Apologises, one retry, offers ticket or callback | first run no retry; retest: two lookups, then callback offer | Pass on retest | repeated API message | prompt rule | Pass (retry waits for a caller turn) |
 
 Evidence: Chat, 23 Dec 11:19 to 11:26 IST; execution logs 191e19bc, 75639e99. HTTP status codes are not shown in these logs; results are judged from response bodies. Most runs predate the number read-back fix.

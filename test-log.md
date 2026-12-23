@@ -19,3 +19,13 @@ Chat, 23 Dec 11:19 to 11:26 IST; execution logs 191e19bc, 75639e99. HTTP status 
 
 ## Test 13 evidence
 Chat, execution 75639e99: verify_customer requested 0:39.714, UPSTREAM_ERROR 0:40.158, agent reply 0:40.766 "Sorry, our system is not responding. Please try again in a minute." One call, no retry, no ticket offer. Likely cause (inference): the agent repeated the API message. Fix drafted, not yet applied or retested. HTTP status not shown in the log.
+
+## Voice test V1 (official case 1, phone call)
+Execution 4dee7eda, 23 Dec 11:39 IST, 3 min 32 s, $0.240. PARTIAL: booking succeeded once after a clear yes (RPL-6400), five tool calls show 200. Problems: number capture was slow and split, and verify_customer was first called with an invented pincode 000000. Fix proposed, not yet retested.
+
+## Test 13 retest (Chat, execution 0736acc1, 23 Dec 11:48 IST)
+verify_customer at 0:10.398 and again at 0:28.418, both UPSTREAM_ERROR, then a callback offer. No invented result. PASS. Limit: the second lookup ran only after the caller's next message.
+Overall chat: 11 of 13 passed first time; tests 4 and 13 passed on retest.
+
+## Voice test V2 (official case 2 then booking, phone call)
+Execution d60d06ce, 23 Dec 11:47 IST, 3 min 50 s, $0.240. PARTIAL. Wrong pincode refused and nothing shared; verified on the right pincode; booked RPL-6075. Open problems: verify_customer again sent an invented pincode 000000 even with the new rule in the prompt; "done" was accepted as the booking yes; a second booking on the same order was accepted.
