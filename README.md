@@ -23,10 +23,10 @@ Agent ID `0709019d-424e-43fe-8efb-3202112462e8`. Cascaded. openai gpt-5.4-mini, 
 ## Layers, latency and fallback
 | Layer | Measured latency | Fallback today |
 |---|---|---|
-| Speech to text (Deepgram) | pending | none configured |
-| Model (gpt-5.4-mini) | pending | none configured |
-| Voice (ElevenLabs) | pending | none configured |
-| Mesa API | pending | spoken apology, one retry for lookups, ticket offer (prompt rule) |
+| Speech to text (Deepgram) | not measured per part | none configured |
+| Model (gpt-5.4-mini) | not measured per part | none configured |
+| Voice (ElevenLabs) | not measured per part | none configured |
+| Mesa API | not measured per part | spoken apology, one retry for lookups, ticket offer (prompt rule) |
 | Human handoff | raise_ticket | ticket number, callback time, then a simulated transfer line and hang-up |
 
 At 10,000 calls a day we would add provider fallback, monitoring and alerts, and a live transfer queue. These are proposals, not built.

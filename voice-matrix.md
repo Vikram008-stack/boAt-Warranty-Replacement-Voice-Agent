@@ -1,5 +1,5 @@
 # Voice testing and recovery matrix
-These repeat official cases 1, 2, 5, 11 and 13. They are not extra unique scenarios. The transfer in V3 and V4 is SIMULATED: no number is dialled.
+These repeat official cases 1, 2, 5, 10, 11 and 13. They are not extra unique scenarios. The transfer in V3 and V4 is SIMULATED: no number is dialled.
 
 ## V1: official case 1 Successful replacement
 | Field | Value |
@@ -15,7 +15,7 @@ These repeat official cases 1, 2, 5, 11 and 13. They are not extra unique scenar
 | Confirmation before write | Yes: read back product, fault, date and slot; caller said yes |
 | Turn latency median / worst | 0.72 s / 1.29 s, 28 turns, transcript log to speech log (excludes endpointing and delay) |
 | Duration and cost | 3 min 32 s, $0.240 |
-| Extraction accuracy | PENDING |
+| Extraction accuracy | Not checked |
 | Result (PASS / PARTIAL / FAIL) | PARTIAL |
 | Recording reference | Bolna Call History, execution above |
 | Problem > root cause > fix > retest > outcome | Digits broke up > likely 200 ms endpointing cuts pauses, plus repeated one-digit prompting; invented pincode > prompt does not forbid it > endpointing 500 and number-first rule applied later; see recovery-matrix.md |
@@ -34,7 +34,7 @@ These repeat official cases 1, 2, 5, 11 and 13. They are not extra unique scenar
 | Confirmation before write | Weak: asked "Shall I book it?"; caller answered "done"; fault not read back |
 | Turn latency median / worst | 0.58 s / 0.91 s, 25 turns (same method as V1) |
 | Duration and cost | 3 min 50 s, $0.240 |
-| Extraction accuracy | PENDING |
+| Extraction accuracy | Not checked |
 | Result (PASS / PARTIAL / FAIL) | PARTIAL |
 | Recording reference | Bolna Call History, execution above |
 | Problem > root cause > fix > retest > outcome | Invented pincode > model calls verify right after the number is confirmed > first prompt rule did not stop it > number-first rule, chat retest 2a27d46c passed, phone not retested |
