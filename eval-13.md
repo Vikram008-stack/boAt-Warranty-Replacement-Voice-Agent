@@ -34,3 +34,14 @@ Sandbox today: Wednesday 23 December 2026. A test passes only when the transcrip
 | 13 | Server error | verify_customer twice at most | 500 UPSTREAM_ERROR | Apologises, one retry, offers ticket or callback | first run no retry; retest: two lookups, then callback offer | Pass on retest | repeated API message | prompt rule | Pass (retry waits for a caller turn) |
 
 Evidence: Chat, 23 Dec 11:19 to 11:26 IST; execution logs 191e19bc, 75639e99. HTTP status codes are not shown in these logs; results are judged from response bodies. Most runs predate the number read-back fix.
+
+## Phone repeats (not extra scenarios)
+| Case | Result | Execution |
+|---|---|---|
+| 1 | Partial | 4dee7eda |
+| 2 | Partial | d60d06ce |
+| 5 | Partial | 88cb23a6 |
+| 11 | Pass | 0ae0480f |
+| 13 | Pass, HTTP 500 shown twice | c7c91eaf |
+
+The transfer is simulated. Open: weak yes words and ending the call right after the transfer line were not verified.

@@ -18,7 +18,7 @@ Mesa School case study. Mock API and mock data. Not affiliated with or endorsed 
 5. Check one read tool returns 200 in the execution log, then run `eval-13.md`.
 
 ## Saved agent settings
-Agent ID `0709019d-424e-43fe-8efb-3202112462e8`. Cascaded. openai gpt-5.4-mini, low verbosity and reasoning, 300 tokens. Deepgram nova-3. ElevenLabs Turbo v2.5. Endpointing 200 ms, linear delay 800 ms, 2 words to interrupt, call timeout 600 s.
+Agent ID `0709019d-424e-43fe-8efb-3202112462e8`. Cascaded. openai gpt-5.4-mini, low verbosity and reasoning, 300 tokens. Deepgram nova-3. ElevenLabs Turbo v2.5. Endpointing 500 ms, linear delay 800 ms, 2 words to interrupt, call timeout 600 s.
 
 ## Layers, latency and fallback
 | Layer | Measured latency | Fallback today |
@@ -48,8 +48,10 @@ flowchart LR
 - The boAt pack has no notify (Telegram or email) endpoint.
 
 ## Results (23 Dec)
-- Chat: 11 of 13 passed first time, 13 of 13 after fixes (tests 4 and 13 retested). Other tests were not re-run after the fixes.
-- Voice: one phone call of case 1 booked correctly but is PARTIAL: number capture was slow and one lookup used an invented pincode. Fix applied, not yet retested by voice.
-- Voice turn time (transcript to speech log): median 0.72 s, worst 1.29 s, 28 turns, before endpointing was raised from 200 to 500 ms.
-- Cost: that 3 min 32 s call was $0.240.
-- Recovery: on a server error one retry, then a callback offer. The transfer is simulated.
+- Unique scenarios: 13 official cases. Chat: 11 of 13 passed first time, 13 of 13 after fixes (tests 4 and 13 retested). Not all were re-run after later prompt changes.
+- Phone: 5 calls repeating cases 1, 2, 5, 11, 13: 2 pass, 3 partial, 0 fail. See voice-matrix.md.
+- Turn time (85 turns): median 0.70 s, worst 1.51 s, transcript log to speech log; excludes 500 ms endpointing and 800 ms linear delay settings.
+- Calls: average 2 min 44 s and $0.18; 5 calls $0.90; total spend about $1.05.
+- Recovery and open defects: recovery-matrix.md.
+- The human transfer is SIMULATED: ticket, spoken line, hang-up. No number is dialled. The brief expects a transfer tool, so this may be graded differently.
+- Saved settings: endpointing 500 ms, linear delay 800 ms, words before interrupting 2, silence hang-up 15 s; transcriber keywords boAt, Airdopes, Stone, Rockerz, Wave, pincode.

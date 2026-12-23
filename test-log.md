@@ -29,3 +29,9 @@ Overall chat: 11 of 13 passed first time; tests 4 and 13 passed on retest.
 
 ## Voice test V2 (official case 2 then booking, phone call)
 Execution d60d06ce, 23 Dec 11:47 IST, 3 min 50 s, $0.240. PARTIAL. Wrong pincode refused and nothing shared; verified on the right pincode; booked RPL-6075. Open problems: verify_customer again sent an invented pincode 000000 even with the new rule in the prompt; "done" was accepted as the booking yes; a second booking on the same order was accepted.
+
+## Phone calls V3 to V5 and final retest (23 Dec)
+- 88cb23a6 (case 5) PARTIAL: refusal and TKT-4345 correct; invented pincode 000000.
+- 0ae0480f (case 11) PASS: TKT-8290, simulated transfer, agent ended call.
+- c7c91eaf (case 13) PASS: two lookups, both HTTP 500, then TKT-6185.
+- Chat 2a27d46c after the number-first fix: number then "yes" caused no lookup; one lookup with 400053; TKT-5447; transfer line said; no hang-up action in chat.
