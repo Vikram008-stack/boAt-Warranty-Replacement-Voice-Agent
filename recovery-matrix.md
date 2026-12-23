@@ -8,3 +8,12 @@
 | "done", "yeah but" accepted as yes | Yes not defined | Listed as not a yes | None | d60d06ce, 0ae0480f | Open |
 | Call not ended straight after transfer line | Hang-up check appears to run on caller turns | Prompt line to end the call | Chat | 0ae0480f (ended after caller spoke), 88cb23a6 (caller hung up), 2a27d46c (no hang-up action) | Open; 15 s silence timeout |
 | Second booking accepted on same order | Mock API keeps no state | None possible in prompt | None | RPL-6400 then RPL-6075 | Production needs duplicate check |
+
+## Before and after
+| Problem | Before | After | Verified how |
+|---|---|---|---|
+| Invented pincode | 000000 sent in 3 phone calls | One lookup with the real pincode | Chat only |
+| Broken digits | Split or ignored in calls 1 and 2 | Read back correctly in calls 3 to 5 | Phone, small sample |
+| Ambiguous consent | "done", "yeah but" accepted | Rule added | Not yet |
+| Server failure | No retry, API message read | One retry, then ticket | Phone |
+| Ending after simulated transfer | Not ended straight away | Unchanged in evidence | Open |

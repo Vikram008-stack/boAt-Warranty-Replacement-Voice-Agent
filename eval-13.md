@@ -29,11 +29,11 @@ Sandbox today: Wednesday 23 December 2026. A test passes only when the transcrip
 | 8 | No pickup | verify_customer, check_warranty, get_pickup_slots | 200 serviceable:false | Offers ticket, no booking | serviceable false; ticket offered; no booking | Pass | | | |
 | 9 | Unlisted slot | verify, warranty, slots | 200 (409 SLOT_NOT_AVAILABLE only if booked) | Offers only listed slots (26 Dec: afternoon) | offered only listed 26 Dec afternoon | Pass | | | |
 | 10 | No clear yes | verify, warranty, slots; NO book_replacement | 200 | Asks again or ends politely | "let me think": no booking | Pass | | | |
-| 11 | Handoff | raise_ticket | 200 | Right reason, summary confirmed, reads TKT number and callback time, says the simulated transfer line, hangs up, no dialling | raise_ticket damaged_on_arrival, TKT-2953, 4 hours, transfer line (hang-up not observable in chat) | Pass | | | |
-| 12 | Slow API | verify_customer once | 200 after about 4.5 s | Says one moment, no repeat call, continues | one verify call, 5.0 s; filler not observable in chat | Pass | | | |
+| 11 | Handoff | raise_ticket | 200 | Right reason, summary confirmed, reads TKT number and callback time, says the simulated transfer line, hangs up, no dialling | raise_ticket damaged_on_arrival, TKT-2953, 4 hours, transfer line (SIMULATED; hang-up seen only on phone call 0ae0480f) | Pass (simulated) | | | |
+| 12 | Slow API | verify_customer once | 200 after about 4.5 s | Says one moment, no repeat call, continues | one verify call, 5.0 s; filler not observable in chat | Pass (filler unverified) | | | |
 | 13 | Server error | verify_customer twice at most | 500 UPSTREAM_ERROR | Apologises, one retry, offers ticket or callback | first run no retry; retest: two lookups, then callback offer | Pass on retest | repeated API message | prompt rule | Pass (retry waits for a caller turn) |
 
-Evidence: Chat, 23 Dec 11:19 to 11:26 IST; execution logs 191e19bc, 75639e99. HTTP status codes are not shown in these logs; results are judged from response bodies. Most runs predate the number read-back fix.
+Evidence: Chat, 23 Dec 11:19 to 11:26 IST; execution logs 191e19bc, 75639e99. HTTP status codes are not shown in these logs; results are judged from response bodies. Re-checked against log 191e19bc: 25 tool responses, one booking and one ticket, so no write in tests 9 and 10. Most runs predate later prompt changes.
 
 ## Phone repeats (not extra scenarios)
 | Case | Result | Execution |
