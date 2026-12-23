@@ -38,10 +38,11 @@ Evidence: Chat, 23 Dec 11:19 to 11:26 IST; execution logs 191e19bc, 75639e99. HT
 ## Phone repeats (not extra scenarios)
 | Case | Result | Execution |
 |---|---|---|
-| 1 | Partial | 4dee7eda |
+| 1 | Partial, Partial | 4dee7eda, c1ec840e |
 | 2 | Partial | d60d06ce |
 | 5 | Partial | 88cb23a6 |
-| 11 | Pass | 0ae0480f |
-| 13 | Pass, HTTP 500 shown twice | c7c91eaf |
+| 10 | Pass | 42caec01 |
+| 11 | Pass (simulated transfer) | 0ae0480f |
+| 13 | Pass, Pass (HTTP 500 shown) | c7c91eaf, 965484e9 |
 
-The transfer is simulated. Open: weak yes words and ending the call right after the transfer line were not verified.
+Open: read-back skipped before one booking (c1ec840e); call not ended straight after the transfer line.

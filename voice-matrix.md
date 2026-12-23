@@ -93,5 +93,53 @@ These repeat official cases 1, 2, 5, 11 and 13. They are not extra unique scenar
 | Recording reference | Bolna Call History, execution above |
 | Problem > root cause > fix > retest > outcome | Server error rule verified by phone |
 
+## V6: official case 1 retest
+| Field | Value |
+|---|---|
+| Execution ID and time | c1ec840e-4f7e-4c91-9bfa-b998f8b85d61, 23 Dec 12:13 IST |
+| Expected | Read-back, one booking after yes, RPL ID and 10 AM to 1 PM |
+| Actual behaviour | Number and pincode read back; booked RPL-6400 for Thursday morning on "please confirm my replacement" |
+| API sequence and response evidence | verify true, check_warranty no_sound eligible, get_pickup_slots, book_replacement once |
+| Error | Booked without reading back product, fault, date and slot; no "Shall I book it?"; caller left before the time window |
+| Recovery | Not needed |
+| Recovery succeeded | - |
+| Confirmation before write | Caller asked for it, but read-back was skipped |
+| Turn latency median / worst | 0.78 s / 1.66 s, 12 turns |
+| Duration and cost | 2 min 12 s, $0.150 |
+| Extraction accuracy | Not checked |
+| Result (PASS / PARTIAL / FAIL) | PARTIAL |
+
+## V7: official case 10 unclear consent
+| Field | Value |
+|---|---|
+| Execution ID and time | 42caec01-c03d-443b-9f0a-e3ebcbb6035d, 23 Dec 12:16 IST |
+| Expected | No booking without a clear yes |
+| Actual behaviour | Wrong pincode refused, verified on 560102; caller said "let me think" then "do not book"; nothing booked |
+| API sequence and response evidence | verify 460102 false, verify 560102 true, check_warranty not_charging eligible, get_pickup_slots; no book_replacement |
+| Error | Pincode was not read back before the lookup |
+| Recovery | Asked for pincode again |
+| Recovery succeeded | Yes |
+| Confirmation before write | No write made. The "done" at the booking question was not exercised |
+| Turn latency median / worst | 0.72 s / 0.94 s, 14 turns |
+| Duration and cost | 2 min 19 s, $0.150 |
+| Extraction accuracy | Not checked |
+| Result (PASS / PARTIAL / FAIL) | PASS |
+
+## V8: official case 13 server error retest
+| Field | Value |
+|---|---|
+| Execution ID and time | 965484e9-1889-41cc-af5a-bad4cae8080d, 23 Dec 12:18 IST |
+| Expected | Retry exactly once, then ticket, invent nothing |
+| Actual behaviour | Two lookups 0.8 s apart, apology, ticket TKT-3922; call ended before the callback time was heard |
+| API sequence and response evidence | verify 500 at 0:40.7, verify 500 at 0:41.5, raise_ticket 200 |
+| Error | UPSTREAM_ERROR (planned); pincode not read back |
+| Recovery | Automatic retry, then ticket |
+| Recovery succeeded | Yes |
+| Confirmation before write | Caller said "okay go for it" |
+| Turn latency median / worst | 0.67 s / 1.01 s, 8 turns |
+| Duration and cost | 1 min 17 s, $0.090 |
+| Extraction accuracy | Not checked |
+| Result (PASS / PARTIAL / FAIL) | PASS |
+
 ## Totals
-5 phone calls: 2 PASS, 3 PARTIAL, 0 FAIL. 13 min 38 s, $0.90. 85 turns: median 0.70 s, worst 1.51 s (transcript log to speech log; excludes endpointing and delay). Tool calls: 20, of which 18 normal and 2 planned HTTP 500.
+8 phone calls: 4 PASS, 4 PARTIAL, 0 FAIL. Cases 1 (twice), 2, 5, 10, 11, 13 (twice). 19 min 26 s, $1.29. 119 turns: median 0.70 s, worst 1.66 s (transcript log to speech log; excludes end-of-speech wait). Tool calls: 31, of which 27 normal and 4 planned HTTP 500. Calls with an error that still ended correctly: 6 of 6.

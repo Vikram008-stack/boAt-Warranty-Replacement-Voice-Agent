@@ -48,10 +48,10 @@ flowchart LR
 - The boAt pack has no notify (Telegram or email) endpoint.
 
 ## Results (23 Dec)
-- Unique scenarios: 13 official cases. Chat: 11 of 13 passed first time, 13 of 13 after fixes (tests 4 and 13 retested). Not all were re-run after later prompt changes.
-- Phone: 5 calls repeating cases 1, 2, 5, 11, 13: 2 pass, 3 partial, 0 fail. See voice-matrix.md.
-- Turn time (85 turns): median 0.70 s, worst 1.51 s, transcript log to speech log; excludes 500 ms endpointing and 800 ms linear delay settings.
-- Calls: average 2 min 44 s and $0.18; 5 calls $0.90; total spend about $1.05.
-- Recovery and open defects: recovery-matrix.md.
-- The human transfer is SIMULATED: ticket, spoken line, hang-up. No number is dialled. The brief expects a transfer tool, so this may be graded differently.
+- 13 official scenarios in Chat: 11 passed first time, 13 after retests of 4 and 13. Not all re-run after later prompt changes.
+- 8 phone calls (cases 1, 2, 5, 10, 11, 13): 4 pass, 4 partial, 0 fail. See voice-matrix.md.
+- Turn time (119 turns): median 0.70 s, worst 1.66 s, transcript log to speech log; excludes end-of-speech wait, so the caller hears a longer gap.
+- Phone calls: average 2 min 26 s and $0.16; $1.29 for 8; total billed $1.45.
+- Recovery, open defects: recovery-matrix.md. Open: read-back skipped once before a booking; call not ended straight after the transfer line.
+- The human transfer is SIMULATED: ticket, spoken line, hang-up. No number is dialled.
 - Saved settings: endpointing 500 ms, linear delay 800 ms, words before interrupting 2, silence hang-up 15 s; transcriber keywords boAt, Airdopes, Stone, Rockerz, Wave, pincode.

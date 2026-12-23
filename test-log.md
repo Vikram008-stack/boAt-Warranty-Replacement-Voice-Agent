@@ -35,3 +35,8 @@ Execution d60d06ce, 23 Dec 11:47 IST, 3 min 50 s, $0.240. PARTIAL. Wrong pincode
 - 0ae0480f (case 11) PASS: TKT-8290, simulated transfer, agent ended call.
 - c7c91eaf (case 13) PASS: two lookups, both HTTP 500, then TKT-6185.
 - Chat 2a27d46c after the number-first fix: number then "yes" caused no lookup; one lookup with 400053; TKT-5447; transfer line said; no hang-up action in chat.
+
+## Final phone regression (23 Dec)
+- c1ec840e (case 1) PARTIAL: booked once, RPL-6400, but no read-back before booking.
+- 42caec01 (case 10) PASS: nothing booked; pincode not read back.
+- 965484e9 (case 13) PASS: two HTTP 500 lookups, then TKT-3922.
