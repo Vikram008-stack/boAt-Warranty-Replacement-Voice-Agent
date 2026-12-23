@@ -9,7 +9,7 @@
 | Call not ended straight after transfer line | Hang-up check appears to run on caller turns | Prompt line to end the call | Chat | 0ae0480f (ended after caller spoke), 88cb23a6 (caller hung up), 2a27d46c (no hang-up action) | Open; 15 s silence timeout |
 | Second booking accepted on same order | Mock API keeps no state | None possible in prompt | None | RPL-6400 then RPL-6075 | Production needs duplicate check |
 
-| Read-back skipped before booking | Model treated "please confirm my replacement" as enough | Rule already in prompt | None | c1ec840e | Open |
+| Read-back skipped before booking | Model treated "please confirm my replacement" as enough | Stricter read-back rule | Chat, then web call | f92af (chat), bfe0261d | Verified once |
 
 ## Before and after
 | Problem | Before | After | Verified how |

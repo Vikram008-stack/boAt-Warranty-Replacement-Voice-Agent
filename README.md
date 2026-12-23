@@ -49,9 +49,9 @@ flowchart LR
 
 ## Results (23 Dec)
 - 13 official scenarios in Chat: 11 passed first time, 13 after retests of 4 and 13. Not all re-run after later prompt changes.
-- 8 phone calls (cases 1, 2, 5, 10, 11, 13): 4 pass, 4 partial, 0 fail. See voice-matrix.md.
-- Turn time (119 turns): median 0.70 s, worst 1.66 s, transcript log to speech log; excludes end-of-speech wait, so the caller hears a longer gap.
-- Phone calls: average 2 min 26 s and $0.16; $1.29 for 8; total billed $1.45.
-- Recovery, open defects: recovery-matrix.md. Open: read-back skipped once before a booking; call not ended straight after the transfer line.
+- 9 voice calls (8 phone, 1 web; cases 1, 2, 5, 10, 11, 13): 5 pass, 4 partial, 0 fail. See voice-matrix.md.
+- Turn time (133 turns): median 0.71 s, worst 1.82 s, transcript log to speech log; excludes end-of-speech wait, so the caller hears a longer gap.
+- Phone calls: average 2 min 26 s and $0.16; $1.29 for 8; total billed $1.69.
+- Recovery, open defects: recovery-matrix.md. Read-back skip fixed and verified on one call. Open: call not ended straight after the transfer line.
 - The human transfer is SIMULATED: ticket, spoken line, hang-up. No number is dialled.
 - Saved settings: endpointing 500 ms, linear delay 800 ms, words before interrupting 2, silence hang-up 15 s; transcriber keywords boAt, Airdopes, Stone, Rockerz, Wave, pincode.

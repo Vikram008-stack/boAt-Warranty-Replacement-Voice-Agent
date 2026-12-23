@@ -40,3 +40,4 @@ Execution d60d06ce, 23 Dec 11:47 IST, 3 min 50 s, $0.240. PARTIAL. Wrong pincode
 - c1ec840e (case 1) PARTIAL: booked once, RPL-6400, but no read-back before booking.
 - 42caec01 (case 10) PASS: nothing booked; pincode not read back.
 - 965484e9 (case 13) PASS: two HTTP 500 lookups, then TKT-3922.
+- bfe0261d (web call, case 1, after stricter read-back rule) PASS: read back, asked, one booking RPL-6400, 10 AM to 1 PM.

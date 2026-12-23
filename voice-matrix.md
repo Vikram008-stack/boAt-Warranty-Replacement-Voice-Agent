@@ -141,5 +141,20 @@ These repeat official cases 1, 2, 5, 11 and 13. They are not extra unique scenar
 | Extraction accuracy | Not checked |
 | Result (PASS / PARTIAL / FAIL) | PASS |
 
+## V9: official case 1, read-back retest (web call)
+| Field | Value |
+|---|---|
+| Execution ID and time | bfe0261d-31b5-4924-a548-b852041f4e7a, 23 Dec 12:31 IST |
+| Expected | Read-back before booking, one booking, RPL ID and 10 AM to 1 PM |
+| Actual behaviour | Number and pincode read back; product, fault, date and slot read back; asked "Shall I book it?"; booked RPL-6400 after "yes book it"; window spoken |
+| API sequence and response evidence | verify true, check_warranty no_sound eligible, get_pickup_slots, book_replacement once |
+| Error | None from tools. Mobile number needed a second prompt |
+| Confirmation before write | Yes |
+| Turn latency median / worst | 0.80 s / 1.82 s, 14 turns |
+| Duration and cost | 3 min 8 s, $0.193 |
+| Result | PASS |
+
+A 12 s web call (be30c, $0.028) ended before any test and is not scored.
+
 ## Totals
-8 phone calls: 4 PASS, 4 PARTIAL, 0 FAIL. Cases 1 (twice), 2, 5, 10, 11, 13 (twice). 19 min 26 s, $1.29. 119 turns: median 0.70 s, worst 1.66 s (transcript log to speech log; excludes end-of-speech wait). Tool calls: 31, of which 27 normal and 4 planned HTTP 500. Calls with an error that still ended correctly: 6 of 6.
+9 scored voice calls (8 phone, 1 web): 5 PASS, 4 PARTIAL, 0 FAIL. 133 turns: median 0.71 s, worst 1.82 s (transcript log to speech log; excludes end-of-speech wait). Tool calls: 35, of which 31 normal and 4 planned HTTP 500. Calls with an error that still ended correctly: 6 of 6.
